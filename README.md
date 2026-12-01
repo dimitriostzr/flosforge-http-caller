@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="#build-it-yourself"><b>Build it yourself</b></a> for macOS, Windows and Linux
-  · <a href="#get-it">why there are no ready-made downloads</a>
+  <a href="https://github.com/dimitriostzr/flosforge-http-caller/releases/latest"><b>Download the latest release</b></a> for macOS, Windows and Linux
+  · <a href="#build-it-yourself">or build it yourself</a>
 </p>
 
 > **A note on this project:** I built FlosForge Caller for my own work and decided to share it openly under the
-> GNU GPL v3. It's a personal project, provided as-is. You're welcome to [build it](#get-it), use it, and
+> GNU GPL v3. It's a personal project, provided as-is. You're welcome to [download it](#get-it), use it, and
 > [fork it](#fork-it) to change or extend it however you like. Forking is the way to go: the repository doesn't take
 > issues or pull requests.
 
@@ -138,10 +138,27 @@ the parts I actually use (collections, environments, scripts and tests) and leav
 
 ### Download
 
-**Ready-made downloads are no longer offered**, and thank you to everyone who used them. They weren't code-signed, so there was no reliable way for you to confirm that a download really came from this project, and as this is a personal project, I can't promise to rebuild them every time a dependency receives a security fix. Building from source is the safer route: you run exactly the code you can read here, always with the latest fixes. Sorry for the extra step, and thank you for understanding.
+Ready-made apps are on the **[Releases page](https://github.com/dimitriostzr/flosforge-http-caller/releases/latest)**:
 
-On Linux, make the AppImage you build executable (`chmod +x FlosForge-Caller-*.AppImage`) and run it; it needs no
-extra libraries. Or install the `.deb` (Debian, Ubuntu) or `.rpm` (Fedora, openSUSE) with your package manager.
+| System | File |
+|---|---|
+| macOS, Apple Silicon | `FlosForge-Caller-macOS-<version>-arm64.dmg` |
+| macOS, Intel | `FlosForge-Caller-macOS-<version>-x64.dmg` |
+| Windows (installer) | `FlosForge-Caller-Windows-<version>-x64-setup.exe` (or `arm64`) |
+| Windows (no install) | `FlosForge-Caller-Windows-<version>-x64-portable.exe` (or `arm64`) |
+| Linux, x64 | `FlosForge-Caller-Linux-<version>-x86_64.AppImage`, `…-amd64.deb` or `…-x86_64.rpm` |
+| Linux, ARM64 | `FlosForge-Caller-Linux-<version>-arm64.AppImage`, `…-arm64.deb` or `…-aarch64.rpm` |
+
+The apps aren't signed with a paid Apple or Microsoft certificate, so your system warns you the first time:
+
+- **macOS** (13 Ventura or later): open the app once, then go to **System Settings → Privacy & Security** and click
+  **Open Anyway**.
+- **Windows:** SmartScreen warns about an unknown publisher. Click **More info**, then **Run anyway**.
+- **Linux:** make the AppImage executable (`chmod +x FlosForge-Caller-*.AppImage`) and run it. It needs no extra
+  libraries. Or install the `.deb` (Debian, Ubuntu) or `.rpm` (Fedora, openSUSE) with your package manager.
+
+`SHA256SUMS` lists each file's checksum. To check a download, put it in the same folder and run
+`sha256sum -c SHA256SUMS --ignore-missing` (on a Mac, `shasum -a 256 -c SHA256SUMS --ignore-missing`).
 
 ### Build it yourself
 
@@ -160,8 +177,7 @@ npm run dist:linux     # Linux:   .AppImage, .deb and .rpm in dist/
 Build each package on its own operating system, with one exception: the Windows packages also build on macOS.
 
 - **macOS:** builds are ad-hoc signed, which Apple Silicon needs before it will start an app, and a copy you build
-  yourself opens directly. Copies moved to another Mac ask once: open the app, then go to **System Settings → Privacy & Security** and click
-  **Open Anyway**.
+  yourself opens directly. Copies moved to another Mac get the **Open Anyway** prompt described above.
 - **Linux:** building `.deb` and `.rpm` needs `rpm-build` (and on Fedora `libxcrypt-compat`); the AppImage needs
   nothing extra.
 
