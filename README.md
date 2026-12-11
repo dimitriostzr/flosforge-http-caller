@@ -384,7 +384,7 @@ start at all. To sign with a Developer ID and notarize instead, set `mac.identit
 
 FlosForge Caller is free software: you can redistribute it and/or modify it under the terms of the
 **[GNU General Public License v3](LICENSE)** as published by the Free Software Foundation, either version 3 of the
-License, or (at your option) any later version. Copyright © 2026 Dimitrios Tzortzis.
+License, or (at your option) any later version. Copyright © 2026 Dimitrios T. (FlosForge.eu).
 
 In plain words:
 
